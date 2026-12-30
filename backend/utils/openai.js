@@ -22,6 +22,8 @@ const getOpenAIAPIResponse = async(message)=>{
         const response =  await fetch ("https://api.openai.com/v1/chat/completions", options);
         const data = await response.json();
        // console.log(data.choices);
+        // console.log("API status:", response.status);
+        // console.log("API response:", data);
         return data.choices[0].message.content;  //reply
     }catch(err){
         console.log(err);
